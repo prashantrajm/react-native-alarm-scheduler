@@ -152,6 +152,38 @@ struct AlarmSchedulerStopIntent: LiveActivityIntent {
 }
 
 @available(iOS 26.0, *)
+struct AlarmSchedulerStopRecordIntent: LiveActivityIntent {
+  static var title: LocalizedStringResource = "Record Alarm Stop"
+  static var authenticationPolicy: IntentAuthenticationPolicy = .alwaysAllowed
+  static var supportedModes: IntentModes { .background }
+
+  @Parameter(title: "Alarm ID")
+  var alarmId: String
+
+  init() {
+    alarmId = ""
+  }
+
+  init(alarmId: String) {
+    self.alarmId = alarmId
+  }
+
+  func perform() async throws -> some IntentResult {
+    let occurrence = AlarmSchedulerOccurrenceStore.activatePrimaryOccurrence(alarmId: alarmId)
+    if occurrence["relationship"] as? String == "primary" {
+      AlarmSchedulerNativeAlarmStore.resetCompletion(alarmId: alarmId)
+    }
+    var details: [String: Any] = [:]
+    if let resolvedOccurrenceId = occurrence["occurrenceId"] as? String {
+      details["occurrenceId"] = resolvedOccurrenceId
+      details["relationship"] = occurrence["relationship"] as? String ?? "primary"
+    }
+    _ = AlarmSchedulerNativeAlarmStore.recordIntentHandoff(alarmId: alarmId, action: "nativeStop", details: details)
+    return .result()
+  }
+}
+
+@available(iOS 26.0, *)
 struct AlarmSchedulerSecondaryOpenIntent: LiveActivityIntent {
   static var title: LocalizedStringResource = "Open Alarm"
   static var authenticationPolicy: IntentAuthenticationPolicy = .alwaysAllowed
