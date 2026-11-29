@@ -11,6 +11,7 @@ import {
   readAlarmSnapshot,
   resolveExampleOccurrence,
   scheduleExampleAlarm,
+  scheduleTimestampTest,
   setSystemTestAlarm,
 } from "./alarmApi";
 import type { AlarmSnapshot, AppTab, LogEntry } from "./types";
@@ -150,6 +151,17 @@ export function useAlarmController() {
       alarmId
     );
   };
+
+  const scheduleTimestampTomorrow = () =>
+    runAction(
+      "Timestamp test (tomorrow) scheduled",
+      () => scheduleTimestampTest("tomorrow")
+    );
+  const scheduleTimestampSameDay = () =>
+    runAction(
+      "Timestamp test (same day) scheduled",
+      () => scheduleTimestampTest("sameDay")
+    );
 
   const resolveOccurrence = (
     occurrence: AlarmOccurrence,
@@ -298,6 +310,8 @@ export function useAlarmController() {
     refresh,
     requestPermissions,
     scheduleAlarm,
+    scheduleTimestampTomorrow,
+    scheduleTimestampSameDay,
     resolveOccurrence,
     pickSound,
     cancelAlarm,

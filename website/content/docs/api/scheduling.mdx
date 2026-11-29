@@ -54,7 +54,7 @@ type AlarmScheduleInput = {
 | `hour` | 24-hour time, `0`–`23`. |
 | `minute` | `0`–`59`. |
 | `weekdays` | ISO numbering: `1` Monday … `7` Sunday. Omit for a one-shot alarm. |
-| `timestamp` | Milliseconds since the Unix epoch. When omitted, the module schedules the next matching `hour`/`minute`. |
+| `timestamp` | Milliseconds since the Unix epoch. For a one-shot alarm, the exact instant it fires, taking precedence over `hour`/`minute`. When omitted or in the past, the module schedules the next matching `hour`/`minute`. Omit for repeating alarms; see [Scheduling](/guides/scheduling). |
 | `soundUri` | Runtime-selected local audio URI. Imported into durable native storage while scheduling. |
 
 ### Returns

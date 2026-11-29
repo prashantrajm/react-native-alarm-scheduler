@@ -27,6 +27,10 @@ The public npm package name is `react-native-alarm-scheduler`; the native module
   DRM-protected subscription tracks cannot be imported because the app cannot read their bytes.
 - iOS Simulator must use the system sound for runtime AlarmKit audio; external sounds can crash
   SpringBoard inside ToneLibrary. Verify custom iOS playback on a physical iOS 26+ device.
+- The iOS 27.2 Simulator denies AlarmKit authorization without showing a prompt (`mobiletimerd`
+  lacks the `com.apple.springboard.CFUserNotification` entitlement), so no alarm can be scheduled
+  there. Verify ringing behavior on a physical device; the example app's "Timestamp test" card
+  checks that one-shot alarms honor `timestamp`.
 - Web is unsupported except for explicit unavailable/no-op behavior.
 
 Keep the README capability table honest when changing native behavior.

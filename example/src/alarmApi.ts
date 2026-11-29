@@ -1,3 +1,4 @@
+import { createAlarmId } from "./format";
 import AlarmScheduler, {
   type AlarmOccurrence,
 } from "react-native-alarm-scheduler";
@@ -122,4 +123,38 @@ export function setSystemTestAlarm() {
     title: "Alarm Scheduler example",
     showUi: true,
   });
+}
+
+/**
+ * PR #25 repro: hour/minute point at a few minutes from now, but `timestamp`
+ * points elsewhere. If the alarm rings at hour/minute, the native side ignored
+ * `timestamp`. Times are aligned to the start of a minute.
+ */
+export async function scheduleTimestampTest(kind: "tomorrow" | "sameDay") {
+  const now = new Date();
+  const hhmm = new Date(now);
+  hhmm.setSeconds(0, 0);
+  hhmm.setMinutes(hhmm.getMinutes() + 2);
+  const timestamp =
+    kind === "tomorrow"
+      ? hhmm.getTime() + 24 * 60 * 60 * 1000
+      : hhmm.getTime() + 3 * 60 * 1000;
+  const id = createAlarmId();
+  await AlarmScheduler.requestPermissionsAsync();
+  const result = await AlarmScheduler.scheduleAlarmAsync({
+    id,
+    hour: hhmm.getHours(),
+    minute: hhmm.getMinutes(),
+    timestamp,
+    title:
+      kind === "tomorrow"
+        ? "Timestamp test: should ring TOMORROW"
+        : `Timestamp test: should ring at ${new Date(timestamp).toLocaleTimeString()}`,
+    ios: { metadata: { source: "timestamp-test" } },
+  });
+  return {
+    result,
+    bugRingsAt: hhmm.toLocaleString(),
+    correctRingsAt: new Date(timestamp).toLocaleString(),
+  };
 }

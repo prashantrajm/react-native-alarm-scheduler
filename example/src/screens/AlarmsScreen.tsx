@@ -178,6 +178,30 @@ export function AlarmsScreen(props: { controller: AlarmController }) {
         />
       </Card>
 
+      <Card>
+        <SectionTitle>Timestamp test (PR #25)</SectionTitle>
+        <Text style={styles.help}>
+          Both set hour/minute to 2 minutes from now but pass a different
+          timestamp. Ringing at the 2-minute mark means timestamp was ignored.
+        </Text>
+        <View style={styles.actions}>
+          <AppButton
+            compact
+            disabled={isBusy}
+            onPress={() => void controller.scheduleTimestampTomorrow()}
+            title="Tomorrow (+24h)"
+            tone="neutral"
+          />
+          <AppButton
+            compact
+            disabled={isBusy}
+            onPress={() => void controller.scheduleTimestampSameDay()}
+            title="Same day (+2 vs +5 min)"
+            tone="neutral"
+          />
+        </View>
+      </Card>
+
       <SectionTitle
         action={
           <AppButton

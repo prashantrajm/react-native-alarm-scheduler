@@ -7,6 +7,24 @@
   the GitHub Release fall back to "See CHANGELOG.md for details."
 -->
 
+## 1.1.1
+
+### 🐛 Bug fixes
+
+- Fix iOS ignoring `timestamp` for one-shot alarms. AlarmKit was given only `hour`/`minute` with
+  `repeats: .never`, so it rang at the next matching time: an alarm scheduled for next Tuesday at
+  07:30 rang on the following morning at 07:30, while `getScheduledAlarmsAsync()` reported Tuesday.
+  A one-shot alarm with a future `timestamp` now uses an AlarmKit fixed schedule and rings at that
+  exact instant, matching Android. Repeating alarms and one-shots without a future `timestamp` are
+  unchanged. Thanks to @ali-abdelqawy ([#25](https://github.com/prashantrajm/react-native-alarm-scheduler/pull/25)).
+
+### 📚 Documentation
+
+- Document that `timestamp` is an absolute instant that takes precedence over `hour`/`minute` for
+  one-shot alarms, and that repeating alarms should omit it.
+- Note that the iOS 27.2 Simulator denies AlarmKit authorization without prompting, so ringing
+  behavior must be verified on a physical device.
+
 ## 1.1.0
 
 Every change is additive; existing callers behave exactly as in 1.0.1.
