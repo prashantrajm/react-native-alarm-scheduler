@@ -15,6 +15,10 @@ iOS alarm scheduling uses AlarmKit. The app must:
 Older iOS versions return `status: 'unavailable'`. `canScheduleExactAlarms` is `true` only when
 AlarmKit is available *and* authorized.
 
+The iOS 27.2 Simulator never shows the AlarmKit permission prompt: it denies authorization straight
+away, so `status` comes back `'denied'` and scheduling fails. Test anything that needs an alarm to
+ring on a physical iOS 26+ device.
+
 ## Silent alarms
 
 `ios: { silent: true }` uses a silent sound bundled automatically by the config plugin. AlarmKit

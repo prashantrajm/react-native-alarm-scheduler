@@ -27,6 +27,27 @@ Weekdays use ISO numbering: `1` is Monday through `7` is Sunday.
 To target an exact moment instead, pass `timestamp` in milliseconds since the Unix epoch. When
 omitted, the module schedules the next occurrence matching `hour` and `minute`.
 
+```ts
+// Fires once, next Tuesday at 07:30, not at the next 07:30
+const tuesday = new Date(2026, 11, 1, 7, 30);
+await AlarmScheduler.scheduleAlarmAsync({
+  hour: 7,
+  minute: 30,
+  timestamp: tuesday.getTime(),
+});
+```
+
+For a one-shot alarm, `timestamp` wins over `hour` and `minute` on both platforms:
+
+- It is an absolute instant. If the user changes time zone before it fires, the alarm still rings
+  at that instant, not at the same wall-clock time in the new zone.
+- A `timestamp` in the past is ignored, and the alarm falls back to the next matching `hour` and
+  `minute`.
+- Keep `hour` and `minute` consistent with `timestamp`. They are stored and returned as given.
+
+For a repeating alarm, omit `timestamp`. Android uses a future `timestamp` for the first ring and
+then follows `weekdays`; iOS ignores it and follows `weekdays` from the start.
+
 ## Alarm ids
 
 ```ts
