@@ -102,8 +102,7 @@ class AlarmSchedulerRingService : Service() {
       return
     }
 
-    cancelHoldTimer()
-    pausedTimeoutMillis = null
+    stopPlayback()
     alarmId = id
     this.occurrenceId = occurrenceId
     options = resolved
