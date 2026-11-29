@@ -451,7 +451,9 @@ extension AlarmSchedulerModule {
     soundName: String?
   ) -> (any LiveActivityIntent)? {
     switch behavior ?? "recordOnly" {
-    case "recordOnly", "openApp", "rescheduleImmediate":
+    case "recordOnly":
+      return AlarmSchedulerStopRecordIntent(alarmId: id)
+    case "openApp", "rescheduleImmediate":
       return AlarmSchedulerStopIntent(
         alarmId: id,
         behavior: behavior ?? "recordOnly",
