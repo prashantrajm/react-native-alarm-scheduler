@@ -222,8 +222,8 @@ internal object AlarmSchedulerScheduler {
       val weekdays = AlarmSchedulerJson.intList(stored.optJSONArray("weekdays"))
       val timestamp = stored.optLong("timestamp")
       val triggerAtMillis = when {
-        timestamp > now -> timestamp
         weekdays.isNotEmpty() -> nextTriggerAtMillis(stored.optInt("hour"), stored.optInt("minute"), weekdays)
+        timestamp > now -> timestamp
         relatedOccurrences.isNotEmpty() -> return@forEach
         else -> {
           // A one-shot alarm whose time passed while the device was off is dropped, matching the
